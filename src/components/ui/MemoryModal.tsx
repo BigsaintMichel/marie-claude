@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { Heart, Sparkles, Star, X } from "lucide-react";
 import { MemoryStep, sendTelegramNotification } from "@/lib/memories";
+import { FireworksFinale } from "./FireworksFinale";
 
 interface MemoryModalProps {
   step: MemoryStep;
@@ -32,6 +33,7 @@ export function MemoryModal({ step, mediaFiles, onClose }: MemoryModalProps) {
   const [typingDone, setTypingDone] = useState(!step.handwrittenText);
   const [noAttempts, setNoAttempts] = useState(0);
   const [finalChoice, setFinalChoice] = useState<FinalChoice>("none");
+  const [showFireworks, setShowFireworks] = useState(false);
 
   const celebrationParticles = useMemo<CelebrationParticle[]>(() => {
     return Array.from({ length: 30 }, (_, i) => ({
@@ -115,6 +117,7 @@ export function MemoryModal({ step, mediaFiles, onClose }: MemoryModalProps) {
   const handleAccept = () => {
     if (finalChoice !== "none") return;
     setFinalChoice("yes");
+    setShowFireworks(true);
     void sendTelegramNotification(
       "OUI ! Marie-Claude a cliqué sur : J'accepte de revenir !"
     );
@@ -163,6 +166,11 @@ export function MemoryModal({ step, mediaFiles, onClose }: MemoryModalProps) {
       onClick={handleClose}
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#070310]/72 backdrop-blur-md"
     >
+      {/* Fullscreen Fireworks Finale Overlay */}
+      {showFireworks && (
+        <FireworksFinale onClose={() => setShowFireworks(false)} />
+      )}
+
       {/* Hearts & Stars Celebration Overlay */}
       {finalChoice === "yes" && (
         <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
@@ -329,6 +337,17 @@ export function MemoryModal({ step, mediaFiles, onClose }: MemoryModalProps) {
                     T&apos;avais pas le choix de toute façon, t&apos;es déjà ma
                     femme !
                   </p>
+                  <p className="mt-3 text-sm sm:text-base text-[#f4d7a4]/95">
+                    Marie Claude je t&apos;aime t&apos;es ma reine t&apos;es mon
+                    soldat. Bisou 🦀
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setShowFireworks(true)}
+                    className="mt-4 cursor-pointer rounded-full bg-[#e8c488]/18 border border-[#e8c488]/40 px-4 py-1.5 text-xs uppercase tracking-[0.18em] text-[#f4d7a4] hover:bg-[#e8c488]/28 transition"
+                  >
+                    Revoir le feu d&apos;artifice
+                  </button>
                 </div>
               )}
 
