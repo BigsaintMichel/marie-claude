@@ -6,7 +6,7 @@ interface VirtualJoystickProps {
   onChange: (x: number, y: number) => void;
 }
 
-const MAX_RADIUS = 38;
+const MAX_RADIUS = 36;
 
 export function VirtualJoystick({ onChange }: VirtualJoystickProps) {
   const baseRef = useRef<HTMLDivElement>(null);
@@ -30,7 +30,6 @@ export function VirtualJoystick({ onChange }: VirtualJoystickProps) {
     const ky = Math.sin(angle) * clampedDist;
 
     setKnob({ x: kx, y: ky });
-    // Invert Y so dragging up = positive forward movement
     onChange(kx / MAX_RADIUS, -ky / MAX_RADIUS);
   };
 
@@ -64,21 +63,19 @@ export function VirtualJoystick({ onChange }: VirtualJoystickProps) {
       onPointerUp={handlePointerRelease}
       onPointerCancel={handlePointerRelease}
       aria-label="Joystick de déplacement"
-      className={`relative h-28 w-28 rounded-full border transition-colors touch-none ${
+      className={`relative h-26 w-26 rounded-full border transition-colors touch-none ${
         active
-          ? "bg-[#1a102e]/65 border-amber-300/60"
-          : "bg-[#140c24]/45 border-amber-200/25"
-      } backdrop-blur-md shadow-[0_8px_28px_rgba(0,0,0,0.45)] flex items-center justify-center`}
+          ? "bg-[#140a22]/65 border-[#e8c488]/65"
+          : "bg-[#0d0618]/45 border-[#e8c488]/25"
+      } backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.45)] flex items-center justify-center`}
     >
-      {/* Subtle cross guides */}
-      <div className="pointer-events-none absolute inset-3 rounded-full border border-dashed border-amber-200/15" />
+      <div className="pointer-events-none absolute inset-3 rounded-full border border-[#e8c488]/15" />
 
-      {/* Draggable Knob */}
       <div
         style={{
           transform: `translate3d(${knob.x}px, ${knob.y}px, 0)`,
         }}
-        className={`pointer-events-none h-11 w-11 rounded-full bg-gradient-to-br from-amber-200/90 to-rose-300/85 border border-white/40 shadow-[0_0_18px_rgba(251,191,36,0.45)] ${
+        className={`pointer-events-none h-10 w-10 rounded-full bg-gradient-to-br from-[#f2d3a3]/90 to-[#f4b3c2]/85 border border-white/40 shadow-[0_0_20px_rgba(232,196,136,0.45)] ${
           active ? "" : "transition-transform duration-150 ease-out"
         }`}
       />

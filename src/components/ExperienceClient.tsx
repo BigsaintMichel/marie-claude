@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, Compass, Sparkles } from "lucide-react";
+import { Check, Compass, Heart, Sparkles } from "lucide-react";
 import { MEMORY_STEPS } from "@/lib/memories";
 import { WorldCanvas } from "./scene/WorldCanvas";
 import { InputVector } from "./scene/Character";
@@ -12,6 +12,8 @@ import { MemoryModal } from "./ui/MemoryModal";
 interface ExperienceClientProps {
   mediaFiles: string[];
 }
+
+const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "✦"] as const;
 
 export default function ExperienceClient({
   mediaFiles,
@@ -59,7 +61,6 @@ export default function ExperienceClient({
     }
   }, [activeStepId, nearbyStepId, openStep]);
 
-  // Keyboard Controls: ZQSD / WASD / ArrowKeys + Space to open/close + Escape to close
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (!unlocked) return;
@@ -136,7 +137,6 @@ export default function ExperienceClient({
 
   return (
     <main className="relative h-full w-full overflow-hidden">
-      {/* Fullscreen Interactive 3D World */}
       <WorldCanvas
         unlocked={unlocked}
         nearbyStepId={nearbyStepId}
@@ -149,16 +149,14 @@ export default function ExperienceClient({
         }}
       />
 
-      {/* Secret Code Lock Screen */}
       <LockScreen onUnlock={() => setUnlocked(true)} />
 
-      {/* In-World HUD after Unlock */}
       {unlocked && (
         <>
-          {/* Top Progress Bar (6 Memory Steps) */}
-          <header className="pointer-events-none fixed top-3 inset-x-0 z-20 flex flex-col items-center gap-2 px-4">
-            <div className="pointer-events-auto glass-romantic flex items-center gap-2 sm:gap-3 rounded-full px-4 py-2">
-              <span className="font-serif-romantic text-xs sm:text-sm text-amber-100/90 pr-1 border-r border-amber-200/20">
+          {/* Refined Top Chapter Ribbon */}
+          <header className="pointer-events-none fixed top-4 inset-x-0 z-20 flex flex-col items-center gap-2 px-4">
+            <div className="pointer-events-auto glass-pill flex items-center gap-2.5 sm:gap-3.5 rounded-full px-4 py-2">
+              <span className="font-serif-romantic italic text-sm sm:text-base text-[#fbf5ec] pr-2 border-r border-[#e8c488]/25">
                 Pour Marie-Claude
               </span>
               <div className="flex items-center gap-1.5 sm:gap-2">
@@ -169,15 +167,19 @@ export default function ExperienceClient({
                     <div
                       key={step.id}
                       title={step.title}
-                      className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-medium transition ${
+                      className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-serif-romantic tracking-wider transition ${
                         visited
-                          ? "bg-amber-300/90 text-[#1c1028]"
+                          ? "bg-[#e8c488] text-[#180d1e]"
                           : isNear
-                            ? "bg-rose-400/80 text-white ring-2 ring-rose-300/50"
-                            : "bg-white/10 text-amber-100/60"
+                            ? "bg-[#f4b3c2]/85 text-[#180d1e] ring-2 ring-[#f4b3c2]/45"
+                            : "bg-white/[0.06] text-[#e8c488]/65 border border-[#e8c488]/15"
                       }`}
                     >
-                      {visited ? <Check className="h-3.5 w-3.5" /> : step.id + 1}
+                      {visited ? (
+                        <Check className="h-3 w-3" />
+                      ) : (
+                        ROMAN_NUMERALS[step.id]
+                      )}
                     </div>
                   );
                 })}
@@ -185,31 +187,31 @@ export default function ExperienceClient({
             </div>
 
             {visitedSteps.length === 0 && nearbyStep === null && (
-              <div className="rounded-full bg-[#130a24]/65 border border-amber-200/20 px-3.5 py-1 text-[11px] text-amber-100/80 backdrop-blur-md flex items-center gap-1.5">
-                <Compass className="h-3.5 w-3.5 text-amber-300" />
-                <span>Suis le chemin illuminé jusqu&apos;aux étoiles</span>
+              <div className="rounded-full bg-[#0c0618]/60 border border-[#e8c488]/20 px-4 py-1 text-[11px] font-light tracking-wide text-[#f4d7a4]/85 backdrop-blur-md flex items-center gap-1.5">
+                <Compass className="h-3.5 w-3.5 text-[#e8c488]" />
+                <span>Suis le chemin illuminé sous les cerisiers</span>
               </div>
             )}
           </header>
 
-          {/* Proximity Floating Prompt ("Ouvrir le souvenir") */}
+          {/* Proximity Floating Prompt */}
           {nearbyStep && activeStep === null && (
             <div className="fixed bottom-32 sm:bottom-10 left-1/2 -translate-x-1/2 z-30">
               <button
                 type="button"
                 onClick={() => openStep(nearbyStep.id)}
-                className="cursor-pointer glass-romantic animate-golden-pulse flex items-center gap-2.5 rounded-full px-6 py-3 text-sm sm:text-base font-medium text-amber-100 hover:scale-[1.03] active:scale-95 transition"
+                className="cursor-pointer glass-pill animate-champagne-glow flex items-center gap-2.5 rounded-full px-6 py-3 text-sm sm:text-base font-light tracking-wide text-[#fbf5ec] hover:scale-[1.03] active:scale-95 transition"
               >
-                <Sparkles className="h-4 w-4 text-amber-300" />
+                <Heart className="h-4 w-4 text-[#f4b3c2] fill-[#f4b3c2]/40" />
                 <span>Ouvrir le souvenir</span>
-                <span className="hidden sm:inline-block rounded-md bg-white/10 px-2 py-0.5 text-[11px] text-amber-200/80">
+                <span className="hidden sm:inline-block rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] uppercase tracking-widest text-[#e8c488]/85">
                   Espace
                 </span>
               </button>
             </div>
           )}
 
-          {/* Bottom-Left Virtual Joystick (Mobile & Touch friendly) */}
+          {/* Bottom-Left Virtual Joystick */}
           {activeStep === null && (
             <div className="fixed bottom-5 left-5 z-30">
               <VirtualJoystick onChange={handleJoystickChange} />
@@ -224,15 +226,15 @@ export default function ExperienceClient({
                 disabled={nearbyStep === null}
                 onClick={toggleNearbyStep}
                 aria-label="Ouvrir le souvenir"
-                className={`cursor-pointer flex h-16 w-16 items-center justify-center rounded-full border backdrop-blur-md transition active:scale-95 ${
+                className={`cursor-pointer flex h-15 w-15 items-center justify-center rounded-full border backdrop-blur-md transition active:scale-95 ${
                   nearbyStep !== null
-                    ? "bg-gradient-to-br from-amber-300/90 to-rose-300/90 border-white/50 text-[#1c1028] shadow-[0_0_28px_rgba(248,201,126,0.55)] animate-golden-pulse"
-                    : "bg-[#140c24]/45 border-amber-200/20 text-amber-200/40"
+                    ? "bg-gradient-to-br from-[#e8c488] to-[#f4b3c2] border-white/50 text-[#180d1e] shadow-[0_0_28px_rgba(232,196,136,0.55)] animate-champagne-glow"
+                    : "bg-[#0d0618]/45 border-[#e8c488]/20 text-[#e8c488]/40"
                 }`}
               >
-                <Sparkles className="h-6 w-6" />
+                <Sparkles className="h-5 w-5" />
               </button>
-              <span className="hidden md:inline-block rounded-full bg-[#130a24]/60 border border-amber-200/15 px-3 py-1 text-[11px] text-amber-100/65 backdrop-blur-sm">
+              <span className="hidden md:inline-block rounded-full bg-[#0d0618]/55 border border-[#e8c488]/15 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[#e8c488]/65 backdrop-blur-sm">
                 ZQSD / Flèches · Espace
               </span>
             </div>
@@ -240,7 +242,6 @@ export default function ExperienceClient({
         </>
       )}
 
-      {/* Memory Modal */}
       {activeStep && (
         <MemoryModal
           step={activeStep}

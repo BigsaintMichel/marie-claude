@@ -34,17 +34,16 @@ export function MemoryModal({ step, mediaFiles, onClose }: MemoryModalProps) {
   const [finalChoice, setFinalChoice] = useState<FinalChoice>("none");
 
   const celebrationParticles = useMemo<CelebrationParticle[]>(() => {
-    return Array.from({ length: 28 }, (_, i) => ({
+    return Array.from({ length: 30 }, (_, i) => ({
       id: i,
       left: ((i * 37) % 94) + 3,
-      delay: (i % 7) * 0.22,
+      delay: (i % 7) * 0.2,
       duration: 2.8 + (i % 5) * 0.55,
       size: 16 + (i % 4) * 7,
       isStar: i % 3 === 0,
     }));
   }, []);
 
-  // GSAP modal entrance animation
   useEffect(() => {
     if (backdropRef.current) {
       gsap.fromTo(
@@ -56,13 +55,12 @@ export function MemoryModal({ step, mediaFiles, onClose }: MemoryModalProps) {
     if (cardRef.current) {
       gsap.fromTo(
         cardRef.current,
-        { y: 28, scale: 0.95, opacity: 0 },
+        { y: 26, scale: 0.96, opacity: 0 },
         { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "power3.out" }
       );
     }
   }, [step.id]);
 
-  // GSAP letter-by-letter handwritten animation for Step 5
   useEffect(() => {
     if (!step.handwrittenText) {
       setTypedText("");
@@ -133,7 +131,6 @@ export function MemoryModal({ step, mediaFiles, onClose }: MemoryModalProps) {
         `Elle a essayé d'appuyer sur Non (tentative ${nextAttempt}/3)`
       );
 
-      // Smooth GSAP dodge staying strictly inside the card arena
       if (buttonArenaRef.current && noButtonRef.current) {
         const arena = buttonArenaRef.current.getBoundingClientRect();
         const btn = noButtonRef.current.getBoundingClientRect();
@@ -154,7 +151,6 @@ export function MemoryModal({ step, mediaFiles, onClose }: MemoryModalProps) {
       return;
     }
 
-    // 4th click after 3 dodges
     setFinalChoice("no");
     void sendTelegramNotification("Elle a cliqué sur Non");
   };
@@ -165,9 +161,9 @@ export function MemoryModal({ step, mediaFiles, onClose }: MemoryModalProps) {
     <div
       ref={backdropRef}
       onClick={handleClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#0a0516]/70 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#070310]/72 backdrop-blur-md"
     >
-      {/* Hearts & Stars Celebration Overlay on "J'accepte de revenir" */}
+      {/* Hearts & Stars Celebration Overlay */}
       {finalChoice === "yes" && (
         <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
           {celebrationParticles.map((p) => (
@@ -184,12 +180,12 @@ export function MemoryModal({ step, mediaFiles, onClose }: MemoryModalProps) {
               {p.isStar ? (
                 <Star
                   style={{ width: p.size, height: p.size }}
-                  className="text-amber-300 fill-amber-300/80 drop-shadow-[0_0_12px_rgba(251,191,36,0.85)]"
+                  className="text-[#f2d3a3] fill-[#f2d3a3]/85 drop-shadow-[0_0_12px_rgba(242,211,163,0.85)]"
                 />
               ) : (
                 <Heart
                   style={{ width: p.size, height: p.size }}
-                  className="text-rose-400 fill-rose-400/80 drop-shadow-[0_0_12px_rgba(251,113,133,0.85)]"
+                  className="text-rose-300 fill-rose-400/85 drop-shadow-[0_0_12px_rgba(251,113,133,0.85)]"
                 />
               )}
             </div>
@@ -200,211 +196,190 @@ export function MemoryModal({ step, mediaFiles, onClose }: MemoryModalProps) {
       <div
         ref={cardRef}
         onClick={(e) => e.stopPropagation()}
-        className="glass-romantic custom-scrollbar relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl p-5 sm:p-8 text-amber-50"
+        className="glass-luxury relative w-full max-w-2xl rounded-[28px] p-2 sm:p-2.5"
       >
-        {/* Close Button */}
-        <button
-          type="button"
-          onClick={handleClose}
-          aria-label="Fermer le souvenir"
-          className="cursor-pointer absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/5 border border-amber-200/20 text-amber-100/80 hover:bg-white/10 hover:text-amber-50 transition"
-        >
-          <X className="h-4 w-4" />
-        </button>
+        <div className="custom-scrollbar relative max-h-[86vh] overflow-y-auto rounded-[22px] border border-[#e8c488]/20 px-5 py-6 sm:px-9 sm:py-8 text-[#faf2e8]">
+          {/* Close Button */}
+          <button
+            type="button"
+            onClick={handleClose}
+            aria-label="Fermer le souvenir"
+            className="cursor-pointer absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.04] border border-[#e8c488]/25 text-[#e8c488]/80 hover:bg-white/10 hover:text-[#faf2e8] transition"
+          >
+            <X className="h-4 w-4" />
+          </button>
 
-        {/* Header */}
-        <div className="mb-5 pr-10">
-          <p className="text-[11px] uppercase tracking-[0.26em] text-amber-300/80 mb-1.5 flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5" />
-            {step.label} — {step.subtitle}
-          </p>
-          <h2 className="font-serif-romantic text-2xl sm:text-3xl font-semibold text-amber-50">
-            {step.title}
-          </h2>
-        </div>
-
-        {/* Media Sections by Layout */}
-        {step.layout === "dual-photo" && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
-            {[0, 1].map((idx) => {
-              const src = getMedia(step.mediaIndices[idx]);
-              return (
-                <div
-                  key={idx}
-                  className="overflow-hidden rounded-2xl border border-amber-200/25 bg-[#0e081a]/70 aspect-[4/5]"
-                >
-                  {src ? (
-                    <img
-                      src={src}
-                      alt={`Souvenir ${idx + 1}`}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-xs text-amber-200/50">
-                      Média {idx + 1}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {step.layout === "text-only" && (
-          <div className="my-4 flex items-center justify-center gap-3">
-            <span className="h-px w-16 bg-gradient-to-r from-transparent to-amber-300/60" />
-            <Heart className="h-5 w-5 text-rose-300 fill-rose-300/35" />
-            <span className="h-px w-16 bg-gradient-to-l from-transparent to-amber-300/60" />
-          </div>
-        )}
-
-        {step.layout === "screenshot" && (
-          <div className="mb-5 flex justify-center">
-            <div className="overflow-hidden rounded-2xl border-2 border-amber-300/35 bg-[#0b0614] shadow-[0_12px_36px_rgba(0,0,0,0.55)] max-w-xs w-full">
-              {getMedia(step.mediaIndices[0]) && (
-                <img
-                  src={getMedia(step.mediaIndices[0])}
-                  alt="Le jour où tu as dit oui"
-                  className="w-full h-auto max-h-[48vh] object-contain"
-                />
-              )}
-            </div>
-          </div>
-        )}
-
-        {step.layout === "photo-video" && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
-            <div className="overflow-hidden rounded-2xl border border-amber-200/25 bg-[#0e081a]/70 aspect-[4/5]">
-              {getMedia(step.mediaIndices[0]) && (
-                <img
-                  src={getMedia(step.mediaIndices[0])}
-                  alt="Notre cadeau des 1 mois"
-                  className="h-full w-full object-cover"
-                />
-              )}
-            </div>
-            <div className="overflow-hidden rounded-2xl border border-amber-200/25 bg-[#0e081a]/90 aspect-[4/5] flex items-center justify-center">
-              {getMedia(step.mediaIndices[1]) && (
-                <video
-                  src={getMedia(step.mediaIndices[1])}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  className="h-full w-full object-cover"
-                />
-              )}
-            </div>
-          </div>
-        )}
-
-        {step.layout === "single-photo" && (
-          <div className="mb-5 flex justify-center">
-            <div className="overflow-hidden rounded-2xl border border-amber-200/30 bg-[#0e081a]/70 max-w-sm w-full">
-              {getMedia(step.mediaIndices[0]) && (
-                <img
-                  src={getMedia(step.mediaIndices[0])}
-                  alt="Une attention pour toi"
-                  className="w-full max-h-[46vh] object-cover"
-                />
-              )}
-            </div>
-          </div>
-        )}
-
-        {step.layout === "final" && (
-          <div className="mb-5 flex justify-center">
-            <div className="overflow-hidden rounded-2xl border-2 border-amber-300/40 bg-[#0e081a]/70 shadow-[0_0_40px_rgba(248,195,126,0.2)] max-w-md w-full">
-              {getMedia(step.mediaIndices[0]) && (
-                <img
-                  src={getMedia(step.mediaIndices[0])}
-                  alt="Ton sourire"
-                  className="w-full max-h-[38vh] object-cover"
-                />
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* Main Poetic Text */}
-        <p
-          className={`text-base sm:text-lg leading-relaxed text-rose-50/90 ${
-            step.layout === "text-only" ? "text-center py-3 text-lg sm:text-xl" : ""
-          }`}
-        >
-          {step.text}
-        </p>
-
-        {/* Handwritten GSAP Message & Interactive Final Choice (Step 5) */}
-        {step.layout === "final" && step.handwrittenText && (
-          <div className="mt-6 pt-5 border-t border-amber-200/20">
-            <p className="font-handwriting text-2xl sm:text-[28px] leading-snug text-amber-200/95 min-h-[110px]">
-              {typedText}
-              {!typingDone && (
-                <span className="inline-block w-0.5 h-6 ml-1 bg-amber-300 align-middle animate-pulse" />
-              )}
+          {/* Editorial Header */}
+          <div className="mb-5 pr-10">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#e8c488]/80 mb-1.5 flex items-center gap-1.5">
+              <Sparkles className="h-3 w-3" />
+              {step.label} · {step.subtitle}
             </p>
+            <h2 className="font-serif-romantic italic text-3xl sm:text-4xl font-medium text-[#fbf5ec]">
+              {step.title}
+            </h2>
+            <div className="gold-hairline mt-4 h-px w-24 opacity-60" />
+          </div>
 
-            {/* Final Response Display */}
-            {finalChoice === "yes" && (
-              <div className="mt-6 rounded-2xl bg-gradient-to-r from-emerald-500/20 via-amber-400/20 to-rose-400/20 border border-amber-300/50 p-5 text-center shadow-[0_0_32px_rgba(251,191,36,0.22)]">
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <Heart className="h-5 w-5 text-rose-300 fill-rose-300" />
-                  <Sparkles className="h-5 w-5 text-amber-300" />
-                  <Heart className="h-5 w-5 text-rose-300 fill-rose-300" />
+          {/* Media Layouts */}
+          {step.layout === "text-only" && (
+            <div className="my-5 flex items-center justify-center gap-4">
+              <span className="h-px w-20 bg-gradient-to-r from-transparent to-[#e8c488]/60" />
+              <Heart className="h-5 w-5 text-[#f4b3c2] fill-[#f4b3c2]/30" />
+              <span className="h-px w-20 bg-gradient-to-l from-transparent to-[#e8c488]/60" />
+            </div>
+          )}
+
+          {step.layout === "screenshot" && (
+            <div className="mb-6 flex justify-center">
+              <div className="overflow-hidden rounded-2xl border border-[#e8c488]/35 bg-[#090412] p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.6)] max-w-xs w-full">
+                {getMedia(step.mediaIndices[0]) && (
+                  <img
+                    src={getMedia(step.mediaIndices[0])}
+                    alt="Le jour où tu as dit oui"
+                    className="w-full h-auto max-h-[48vh] rounded-xl object-contain"
+                  />
+                )}
+              </div>
+            </div>
+          )}
+
+          {step.layout === "photo-video" && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <div className="overflow-hidden rounded-2xl border border-[#e8c488]/28 bg-[#090412]/80 p-1.5 aspect-[4/5]">
+                {getMedia(step.mediaIndices[0]) && (
+                  <img
+                    src={getMedia(step.mediaIndices[0])}
+                    alt="Notre cadeau des 1 mois"
+                    className="h-full w-full rounded-xl object-cover"
+                  />
+                )}
+              </div>
+              <div className="overflow-hidden rounded-2xl border border-[#e8c488]/28 bg-[#090412]/90 p-1.5 aspect-[4/5] flex items-center justify-center">
+                {getMedia(step.mediaIndices[1]) && (
+                  <video
+                    src={getMedia(step.mediaIndices[1])}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="h-full w-full rounded-xl object-cover"
+                  />
+                )}
+              </div>
+            </div>
+          )}
+
+          {step.layout === "single-photo" && (
+            <div className="mb-6 flex justify-center">
+              <div className="overflow-hidden rounded-2xl border border-[#e8c488]/32 bg-[#090412]/80 p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.55)] max-w-sm w-full">
+                {getMedia(step.mediaIndices[0]) && (
+                  <img
+                    src={getMedia(step.mediaIndices[0])}
+                    alt={step.title}
+                    className="w-full max-h-[48vh] rounded-xl object-cover"
+                  />
+                )}
+              </div>
+            </div>
+          )}
+
+          {step.layout === "final" && (
+            <div className="mb-6 flex justify-center">
+              <div className="overflow-hidden rounded-2xl border border-[#e8c488]/45 bg-[#090412]/80 p-1.5 shadow-[0_0_45px_rgba(232,196,136,0.22)] max-w-md w-full">
+                {getMedia(step.mediaIndices[0]) && (
+                  <img
+                    src={getMedia(step.mediaIndices[0])}
+                    alt="Ton sourire"
+                    className="w-full max-h-[38vh] rounded-xl object-cover"
+                  />
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Poetic Narrative Text */}
+          <p
+            className={`text-[15px] sm:text-[17px] font-light leading-relaxed text-[#f7eae2]/90 ${
+              step.layout === "text-only"
+                ? "text-center py-4 font-serif-romantic italic text-xl sm:text-2xl text-[#fbf5ec]"
+                : ""
+            }`}
+          >
+            {step.text}
+          </p>
+
+          {/* Handwritten GSAP Letter & Final Choice (Step 5) */}
+          {step.layout === "final" && step.handwrittenText && (
+            <div className="mt-6 pt-6 border-t border-[#e8c488]/20">
+              <p className="font-handwriting text-2xl sm:text-[29px] leading-snug text-[#f4d7a4] min-h-[115px]">
+                {typedText}
+                {!typingDone && (
+                  <span className="inline-block w-0.5 h-6 ml-1 bg-[#e8c488] align-middle animate-pulse" />
+                )}
+              </p>
+
+              {finalChoice === "yes" && (
+                <div className="mt-6 rounded-2xl bg-gradient-to-r from-emerald-500/18 via-[#e8c488]/20 to-rose-400/18 border border-[#e8c488]/50 p-6 text-center shadow-[0_0_36px_rgba(232,196,136,0.24)]">
+                  <div className="flex items-center justify-center gap-2 mb-2.5">
+                    <Heart className="h-5 w-5 text-rose-300 fill-rose-300" />
+                    <Sparkles className="h-5 w-5 text-[#f2d3a3]" />
+                    <Heart className="h-5 w-5 text-rose-300 fill-rose-300" />
+                  </div>
+                  <p className="font-serif-romantic italic text-2xl sm:text-3xl text-[#fbf5ec]">
+                    T&apos;avais pas le choix de toute façon, t&apos;es déjà ma
+                    femme !
+                  </p>
                 </div>
-                <p className="font-serif-romantic text-xl sm:text-2xl text-amber-100">
-                  T&apos;avais pas le choix de toute façon, t&apos;es déjà ma femme !
-                </p>
-              </div>
-            )}
+              )}
 
-            {finalChoice === "no" && (
-              <div className="mt-6 rounded-2xl bg-white/5 border border-rose-200/20 p-5 text-center">
-                <p className="text-base sm:text-lg text-rose-100/90">
-                  J&apos;ai bien reçu ta réponse. Prends le temps qu&apos;il te faut.
-                </p>
-              </div>
-            )}
+              {finalChoice === "no" && (
+                <div className="mt-6 rounded-2xl bg-white/[0.04] border border-[#e8c488]/20 p-5 text-center">
+                  <p className="text-base sm:text-lg font-light text-[#f3e4dc]/90">
+                    J&apos;ai bien reçu ta réponse. Prends le temps qu&apos;il te
+                    faut.
+                  </p>
+                </div>
+              )}
 
-            {/* Two Interactive Final Buttons */}
-            {finalChoice === "none" && (
-              <div
-                ref={buttonArenaRef}
-                className="relative mt-6 min-h-[120px] flex flex-col sm:flex-row items-center justify-center gap-4 overflow-hidden rounded-2xl bg-white/[0.02] border border-amber-200/10 p-4"
+              {finalChoice === "none" && (
+                <div
+                  ref={buttonArenaRef}
+                  className="relative mt-6 min-h-[126px] flex flex-col sm:flex-row items-center justify-center gap-4 overflow-hidden rounded-2xl bg-white/[0.02] border border-[#e8c488]/12 p-4"
+                >
+                  <button
+                    type="button"
+                    onClick={handleAccept}
+                    className="cursor-pointer z-10 rounded-xl bg-gradient-to-r from-emerald-400 via-[#e8c488] to-[#f4d7a4] px-7 py-3.5 text-sm sm:text-base font-semibold text-[#131a15] shadow-[0_0_28px_rgba(232,196,136,0.42)] hover:brightness-105 active:scale-95 transition animate-champagne-glow"
+                  >
+                    J&apos;accepte de revenir
+                  </button>
+
+                  <button
+                    ref={noButtonRef}
+                    type="button"
+                    onClick={handleNoClick}
+                    className="cursor-pointer z-10 rounded-xl bg-white/[0.06] border border-white/15 px-6 py-3 text-sm font-light text-[#f3e4dc]/75 hover:bg-white/12 transition"
+                  >
+                    Non
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Footer Action for Steps 0 - 4 */}
+          {step.layout !== "final" && (
+            <div className="mt-7 flex justify-end">
+              <button
+                type="button"
+                onClick={handleClose}
+                className="cursor-pointer rounded-xl bg-[#e8c488]/12 border border-[#e8c488]/35 px-5 py-2.5 text-xs uppercase tracking-[0.2em] text-[#f4d7a4] hover:bg-[#e8c488]/22 transition"
               >
-                <button
-                  type="button"
-                  onClick={handleAccept}
-                  className="cursor-pointer z-10 rounded-2xl bg-gradient-to-r from-emerald-400 via-amber-300 to-amber-400 px-6 py-3.5 text-sm sm:text-base font-semibold text-[#131a15] shadow-[0_0_28px_rgba(110,231,183,0.4)] hover:brightness-105 active:scale-95 transition animate-golden-pulse"
-                >
-                  J&apos;accepte de revenir
-                </button>
-
-                <button
-                  ref={noButtonRef}
-                  type="button"
-                  onClick={handleNoClick}
-                  className="cursor-pointer z-10 rounded-2xl bg-white/10 border border-white/20 px-6 py-3 text-sm font-medium text-rose-100/80 hover:bg-white/15 transition"
-                >
-                  Non
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Footer Action for Steps 0 - 4 */}
-        {step.layout !== "final" && (
-          <div className="mt-6 flex justify-end">
-            <button
-              type="button"
-              onClick={handleClose}
-              className="cursor-pointer rounded-xl bg-amber-300/15 border border-amber-300/35 px-5 py-2.5 text-sm font-medium text-amber-100 hover:bg-amber-300/25 transition"
-            >
-              Continuer le chemin
-            </button>
-          </div>
-        )}
+                Continuer le chemin
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

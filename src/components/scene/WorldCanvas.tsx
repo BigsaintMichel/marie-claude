@@ -38,32 +38,37 @@ export function WorldCanvas({
       <Canvas
         shadows
         dpr={[1, 1.75]}
-        camera={{ fov: 50, near: 0.1, far: 300, position: [12, 8.5, 16] }}
+        camera={{ fov: 48, near: 0.1, far: 320, position: [12, 8.5, 16] }}
         gl={{
           antialias: true,
           powerPreference: "high-performance",
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.08,
+          toneMappingExposure: 1.12,
         }}
       >
-        <fog attach="fog" args={["#231538", 22, 115]} />
+        <fog attach="fog" args={["#1c0f2e", 24, 125]} />
 
-        {/* Cozy Twilight Lighting */}
-        <ambientLight intensity={0.48} color="#cbb6e8" />
-        <hemisphereLight args={["#c788b8", "#1d2629", 0.65]} />
+        {/* Layered Twilight + Moonlight + Warm Romantic Fill */}
+        <ambientLight intensity={0.42} color="#c9b1e6" />
+        <hemisphereLight args={["#d68cb8", "#172026", 0.72]} />
         <directionalLight
-          position={[-14, 28, -40]}
-          intensity={0.95}
-          color="#ffe0c2"
+          position={[-12, 32, -55]}
+          intensity={1.15}
+          color="#ffe6cc"
           castShadow
           shadow-mapSize-width={1024}
           shadow-mapSize-height={1024}
           shadow-camera-near={1}
-          shadow-camera-far={160}
-          shadow-camera-left={-35}
-          shadow-camera-right={35}
-          shadow-camera-top={35}
-          shadow-camera-bottom={-35}
+          shadow-camera-far={175}
+          shadow-camera-left={-38}
+          shadow-camera-right={38}
+          shadow-camera-top={38}
+          shadow-camera-bottom={-38}
+        />
+        <directionalLight
+          position={[18, 12, 20]}
+          intensity={0.35}
+          color="#f4a8c4"
         />
 
         <TwilightSky />

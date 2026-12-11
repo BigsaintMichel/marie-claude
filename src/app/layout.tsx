@@ -1,21 +1,22 @@
 import type { Metadata, Viewport } from "next";
 import {
+  Cormorant_Garamond,
   Dancing_Script,
-  Playfair_Display,
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const cormorant = Cormorant_Garamond({
   variable: "--font-serif",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600"],
 });
 
 const dancingScript = Dancing_Script({
@@ -26,7 +27,7 @@ const dancingScript = Dancing_Script({
 
 export const metadata: Metadata = {
   title: "Pour Marie-Claude",
-  description: "Un voyage sous les étoiles, rien que pour toi.",
+  description: "Un jardin sous les étoiles, rien que pour toi.",
 };
 
 export const viewport: Viewport = {
@@ -34,7 +35,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#140d24",
+  themeColor: "#0a0512",
 };
 
 export default function RootLayout({
@@ -45,9 +46,9 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${playfair.variable} ${jakarta.variable} ${dancingScript.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${jakarta.variable} ${dancingScript.variable} h-full antialiased`}
     >
-      <body className="h-full overflow-hidden bg-[#0e091b] text-[#fdf4eb] font-sans select-none">
+      <body className="h-full overflow-hidden bg-[#0a0512] text-[#faf2e8] font-sans select-none">
         {children}
       </body>
     </html>

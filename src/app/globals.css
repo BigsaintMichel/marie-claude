@@ -13,8 +13,8 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: #0e091b;
-  color: #fdf4eb;
+  background-color: #0a0512;
+  color: #faf2e8;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -27,18 +27,44 @@ body {
   font-family: var(--font-serif), Georgia, serif;
 }
 
-.glass-romantic {
+/* Luxury velvet & champagne-gold glassmorphism */
+.glass-luxury {
   background: linear-gradient(
-    145deg,
-    rgba(24, 15, 42, 0.84) 0%,
-    rgba(17, 11, 32, 0.9) 100%
+    160deg,
+    rgba(19, 10, 29, 0.84) 0%,
+    rgba(11, 6, 19, 0.92) 55%,
+    rgba(22, 11, 28, 0.88) 100%
+  );
+  backdrop-filter: blur(24px) saturate(1.25);
+  -webkit-backdrop-filter: blur(24px) saturate(1.25);
+  border: 1px solid rgba(232, 196, 136, 0.28);
+  box-shadow:
+    0 32px 80px rgba(3, 1, 10, 0.78),
+    0 0 0 1px rgba(232, 196, 136, 0.08) inset,
+    inset 0 1px 0 rgba(255, 232, 198, 0.2);
+}
+
+.glass-pill {
+  background: linear-gradient(
+    135deg,
+    rgba(20, 11, 31, 0.72) 0%,
+    rgba(12, 7, 22, 0.82) 100%
   );
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(246, 206, 146, 0.28);
+  border: 1px solid rgba(232, 196, 136, 0.26);
   box-shadow:
-    0 24px 64px rgba(5, 3, 14, 0.65),
-    inset 0 1px 0 rgba(255, 224, 182, 0.16);
+    0 12px 36px rgba(4, 2, 12, 0.55),
+    inset 0 1px 0 rgba(255, 232, 198, 0.14);
+}
+
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(232, 196, 136, 0.65) 50%,
+    transparent 100%
+  );
 }
 
 .custom-scrollbar {
@@ -46,16 +72,15 @@ body {
 }
 
 .custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 999px;
+  background: transparent;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(246, 206, 146, 0.3);
+  background: rgba(232, 196, 136, 0.28);
   border-radius: 999px;
 }
 
@@ -80,16 +105,16 @@ body {
   animation: floatHeart linear forwards;
 }
 
-@keyframes gentlePulse {
+@keyframes champagneGlow {
   0%,
   100% {
-    box-shadow: 0 0 18px rgba(248, 201, 126, 0.35);
+    box-shadow: 0 0 22px rgba(232, 196, 136, 0.3);
   }
   50% {
-    box-shadow: 0 0 32px rgba(248, 201, 126, 0.7);
+    box-shadow: 0 0 38px rgba(244, 179, 194, 0.58);
   }
 }
 
-.animate-golden-pulse {
-  animation: gentlePulse 2.4s ease-in-out infinite;
+.animate-champagne-glow {
+  animation: champagneGlow 2.8s ease-in-out infinite;
 }
