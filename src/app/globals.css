@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-handwriting: var(--font-handwriting);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0e091b;
+  color: #fdf4eb;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-handwriting {
+  font-family: var(--font-handwriting), cursive;
+}
+
+.font-serif-romantic {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.glass-romantic {
+  background: linear-gradient(
+    145deg,
+    rgba(24, 15, 42, 0.84) 0%,
+    rgba(17, 11, 32, 0.9) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(246, 206, 146, 0.28);
+  box-shadow:
+    0 24px 64px rgba(5, 3, 14, 0.65),
+    inset 0 1px 0 rgba(255, 224, 182, 0.16);
+}
+
+.custom-scrollbar {
+  touch-action: pan-y;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(246, 206, 146, 0.3);
+  border-radius: 999px;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) scale(0.6) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1.25) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+.animate-float-heart {
+  animation: floatHeart linear forwards;
+}
+
+@keyframes gentlePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 18px rgba(248, 201, 126, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(248, 201, 126, 0.7);
+  }
+}
+
+.animate-golden-pulse {
+  animation: gentlePulse 2.4s ease-in-out infinite;
+}
